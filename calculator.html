@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limitation Period Calculator | Gianchandani & Associates</title>
+<meta name="description" content="Estimate statutory filing deadlines for civil suits, appeals, cheque dishonour complaints, consumer complaints, and criminal cognizance under Indian law.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-modal">
+    <span class="gate-eyebrow">Before you continue</span>
+    <h2 id="gate-title">A notice required under the Bar Council of India Rules</h2>
+    <p>The Bar Council of India does not permit advocates to advertise or solicit work. Nothing on this website is an invitation, advertisement, or solicitation of any kind. By continuing, you confirm that:</p>
+    <ul>
+      <li>You are visiting this website on your own initiative, to seek information for your own use.</li>
+      <li>No part of this website is intended to advertise the firm or solicit work from you.</li>
+      <li>Viewing or downloading anything here does not create an advocate-client relationship with Gianchandani &amp; Associates.</li>
+      <li>The content is general information only, not legal advice, and is not a substitute for consulting an advocate about your specific matter.</li>
+    </ul>
+    <p>Gianchandani &amp; Associates is not responsible for any consequence of decisions made solely on the basis of this website's content.</p>
+    <div class="gate-actions">
+      <button id="gate-agree" class="btn btn-primary">I understand, continue</button>
+      <button id="gate-decline" class="btn btn-ghost">I do not agree</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">G&amp;A</span>
+      <span class="brand-text">
+        <span class="brand-name">Gianchandani &amp; Associates</span>
+        <span class="brand-tag">Advocates &amp; Notary · Vadodara</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="practice-areas.html">Practice Areas</a>
+      <a href="calculator.html" aria-current="page">Limitation Calculator</a>
+      <a href="contact.html" class="nav-cta btn btn-primary">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <svg class="page-hero-scales" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="200" cy="46" r="10" stroke="currentColor" stroke-width="3"/>
+      <line x1="200" y1="56" x2="200" y2="330" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="90" y1="100" x2="310" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="200" cy="100" r="6" fill="currentColor"/>
+      <line x1="90" y1="100" x2="66" y2="168" stroke="currentColor" stroke-width="2"/>
+      <line x1="90" y1="100" x2="114" y2="168" stroke="currentColor" stroke-width="2"/>
+      <path d="M50 168 Q90 210 130 168" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="310" y1="100" x2="286" y2="168" stroke="currentColor" stroke-width="2"/>
+      <line x1="310" y1="100" x2="334" y2="168" stroke="currentColor" stroke-width="2"/>
+      <path d="M270 168 Q310 210 350 168" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="140" y1="330" x2="260" y2="330" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="container">
+      <h1>Limitation period calculator</h1>
+      <p style="max-width:60ch;">A quick estimate of common statutory filing deadlines under Indian law. Pick a matter type, enter the relevant date, and get an indicative deadline.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container" style="max-width:800px;">
+
+      <div class="calc-disclaimer">
+        <strong>General reference only, not legal advice.</strong> Limitation periods can shift with exclusions, condonation of delay, acknowledgments, and the specific facts of a matter — and computed dates don't account for court holidays. Always confirm the exact deadline with the office before relying on it.
+      </div>
+
+      <div class="calc-panel">
+        <form id="calc-form">
+          <div class="field">
+            <label for="calc-category">Type of matter</label>
+            <select id="calc-category">
+              <option value="civil_suit">Civil suit — Limitation Act, 1963</option>
+              <option value="cheque_dishonour">Cheque dishonour — NI Act, S.138</option>
+              <option value="consumer_complaint">Consumer complaint — Consumer Protection Act, 2019</option>
+              <option value="criminal_cognizance">Criminal complaint (cognizance) — BNSS, S.514</option>
+              <option value="civil_appeal">Civil appeal — Limitation Act, Art. 116</option>
+            </select>
+          </div>
+
+          <div id="calc-fields" class="calc-grid"></div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Calculate deadline</button>
+        </form>
+
+        <div class="result-box" id="calc-result"></div>
+      </div>
+
+      <div style="margin-top:48px;">
+        <h2 style="font-size:1.2rem;">Quick reference table</h2>
+        <table class="ref-table">
+          <thead>
+            <tr><th>Matter</th><th>Period</th><th>Provision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Money due / general civil suit</td><td class="period">3 years</td><td class="mono">Art. 113, Limitation Act</td></tr>
+            <tr><td>Possession of immovable property</td><td class="period">12 years</td><td class="mono">Art. 65, Limitation Act</td></tr>
+            <tr><td>Specific performance of contract</td><td class="period">3 years</td><td class="mono">Art. 54, Limitation Act</td></tr>
+            <tr><td>Execution of a decree</td><td class="period">12 years</td><td class="mono">Art. 136, Limitation Act</td></tr>
+            <tr><td>Appeal to High Court</td><td class="period">90 days</td><td class="mono">Art. 116, Limitation Act</td></tr>
+            <tr><td>Appeal to any other court</td><td class="period">30 days</td><td class="mono">Art. 116, Limitation Act</td></tr>
+            <tr><td>Consumer complaint</td><td class="period">2 years</td><td class="mono">S. 69, CP Act 2019</td></tr>
+            <tr><td>Cheque dishonour — notice</td><td class="period">30 days</td><td class="mono">S. 138, NI Act</td></tr>
+            <tr><td>Cheque dishonour — complaint</td><td class="period">1 month after cause of action</td><td class="mono">S. 142(b), NI Act</td></tr>
+            <tr><td>Criminal cognizance — fine only</td><td class="period">6 months</td><td class="mono">S. 514, BNSS</td></tr>
+            <tr><td>Criminal cognizance — up to 1 yr imprisonment</td><td class="period">1 year</td><td class="mono">S. 514, BNSS</td></tr>
+            <tr><td>Criminal cognizance — 1–3 yrs imprisonment</td><td class="period">3 years</td><td class="mono">S. 514, BNSS</td></tr>
+            <tr><td>Criminal cognizance — &gt;3 yrs imprisonment</td><td class="period">No limit</td><td class="mono">S. 514, BNSS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Gianchandani &amp; Associates</h4>
+        <p>Advocates, Notary &amp; Corporate Counsel<br>Vadodara, Gujarat</p>
+      </div>
+      <div>
+        <h4>Office — Saibaba Appartment</h4>
+        <p class="mono">A2/2, Ground Floor, Saibaba Appt.,<br>B/h. Warshiya Police Station,<br>Santkanwar Colony, Warshiya,<br>Vadodara – 06</p>
+      </div>
+      <div>
+        <h4>Office — Dajidarshan</h4>
+        <p class="mono">B-205, 2nd Floor, Dajidarshan Appt.,<br>Opp. Jalaram Hospital, Warashia,<br>Harni Ring Road, Vadodara – 06</p>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <a href="tel:+919825960202">+91 98259 60202</a>
+        <a href="mailto:virengi25@gmail.com">virengi25@gmail.com</a>
+        <p>Mon – Sat, 10:30 AM – 6:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Gianchandani &amp; Associates. For informational purposes only — not legal advice.</span>
+      <span>Advertising &amp; solicitation notice applies on every visit, per Bar Council of India Rule 36.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>
